@@ -28,6 +28,8 @@ def my_tickets():
 @bp.post("/tickets/<ticket_id>/transfer")
 @require_customer
 def transfer(ticket_id: str):
-    body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        body = {}
     ticket = transfer_ticket(store(), ticket_id, g.principal.email, str(body.get("to_email", "")), now())
     return {"id": ticket.id, "holder_email": ticket.holder_email}
